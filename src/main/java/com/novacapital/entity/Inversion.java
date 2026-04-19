@@ -1,19 +1,11 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * Entidad Inversion — registra cada inversión de un cliente en un proyecto.
- */
 @Entity
 @Table(name = "Inversion")
-@Data
-@NoArgsConstructor
 public class Inversion {
 
     @Id
@@ -39,4 +31,17 @@ public class Inversion {
     protected void onCreate() {
         fechaInversion = LocalDateTime.now();
     }
+
+    public Inversion() {}
+
+    public Integer getIdInversion() { return idInversion; }
+    public void setIdInversion(Integer idInversion) { this.idInversion = idInversion; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public Proyecto getProyecto() { return proyecto; }
+    public void setProyecto(Proyecto proyecto) { this.proyecto = proyecto; }
+    public BigDecimal getCantidad() { return cantidad; }
+    public void setCantidad(BigDecimal cantidad) { this.cantidad = cantidad; }
+    public LocalDateTime getFechaInversion() { return fechaInversion; }
+    public void setFechaInversion(LocalDateTime fechaInversion) { this.fechaInversion = fechaInversion; }
 }

@@ -1,18 +1,10 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDateTime;
 
-/**
- * Entidad Notificacion — mensajes del sistema para el cliente.
- */
 @Entity
 @Table(name = "Notificacion")
-@Data
-@NoArgsConstructor
 public class Notificacion {
 
     @Id
@@ -38,8 +30,21 @@ public class Notificacion {
         fecha = LocalDateTime.now();
     }
 
+    public Notificacion() {}
+
     public Notificacion(Cliente cliente, String mensaje) {
         this.cliente = cliente;
         this.mensaje = mensaje;
     }
+
+    public Integer getIdNotificacion() { return idNotificacion; }
+    public void setIdNotificacion(Integer idNotificacion) { this.idNotificacion = idNotificacion; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public String getMensaje() { return mensaje; }
+    public void setMensaje(String mensaje) { this.mensaje = mensaje; }
+    public Boolean getLeido() { return leido; }
+    public void setLeido(Boolean leido) { this.leido = leido; }
+    public LocalDateTime getFecha() { return fecha; }
+    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
 }

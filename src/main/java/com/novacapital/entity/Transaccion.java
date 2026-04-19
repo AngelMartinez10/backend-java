@@ -1,19 +1,11 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * Entidad Transaccion — historial de movimientos de Aurus.
- */
 @Entity
 @Table(name = "Transaccion")
-@Data
-@NoArgsConstructor
 public class Transaccion {
 
     @Id
@@ -52,4 +44,23 @@ public class Transaccion {
     public enum TipoTransaccion {
         INVERSION, RECOMPENSA, RETIRO, DEPOSITO
     }
+
+    public Transaccion() {}
+
+    public Integer getIdTransaccion() { return idTransaccion; }
+    public void setIdTransaccion(Integer idTransaccion) { this.idTransaccion = idTransaccion; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public TipoTransaccion getTipo() { return tipo; }
+    public void setTipo(TipoTransaccion tipo) { this.tipo = tipo; }
+    public BigDecimal getCantidad() { return cantidad; }
+    public void setCantidad(BigDecimal cantidad) { this.cantidad = cantidad; }
+    public BigDecimal getSaldoAnterior() { return saldoAnterior; }
+    public void setSaldoAnterior(BigDecimal saldoAnterior) { this.saldoAnterior = saldoAnterior; }
+    public BigDecimal getSaldoPosterior() { return saldoPosterior; }
+    public void setSaldoPosterior(BigDecimal saldoPosterior) { this.saldoPosterior = saldoPosterior; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public LocalDateTime getFecha() { return fecha; }
+    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
 }

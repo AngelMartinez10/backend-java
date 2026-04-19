@@ -1,20 +1,12 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Entidad Proyecto — proyecto de inversión creado por un cliente.
- */
 @Entity
 @Table(name = "Proyecto")
-@Data
-@NoArgsConstructor
 public class Proyecto {
 
     @Id
@@ -37,7 +29,6 @@ public class Proyecto {
     @Column(name = "cantidad_actual", nullable = false, precision = 12, scale = 2)
     private BigDecimal cantidadActual = BigDecimal.ZERO;
 
-    // Columna generada en BD: la leemos pero no la escribimos desde Java
     @Column(name = "porcentaje", insertable = false, updatable = false, precision = 5, scale = 2)
     private BigDecimal porcentaje;
 
@@ -51,7 +42,6 @@ public class Proyecto {
     @Column(name = "fecha_actualizacion")
     private LocalDateTime fechaActualizacion;
 
-    // FK creador
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_cliente")
     private Cliente cliente;
@@ -73,8 +63,33 @@ public class Proyecto {
         fechaActualizacion = LocalDateTime.now();
     }
 
-    // Enum de estados
     public enum EstadoProyecto {
         ACTIVO, EN_PROGRESO, FINANCIADO, CANCELADO
     }
+
+    public Integer getIdProyecto() { return idProyecto; }
+    public void setIdProyecto(Integer idProyecto) { this.idProyecto = idProyecto; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public BigDecimal getObjetivoInversion() { return objetivoInversion; }
+    public void setObjetivoInversion(BigDecimal objetivoInversion) { this.objetivoInversion = objetivoInversion; }
+    public BigDecimal getCantidadActual() { return cantidadActual; }
+    public void setCantidadActual(BigDecimal cantidadActual) { this.cantidadActual = cantidadActual; }
+    public BigDecimal getPorcentaje() { return porcentaje; }
+    public EstadoProyecto getEstado() { return estado; }
+    public void setEstado(EstadoProyecto estado) { this.estado = estado; }
+    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
+    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    public LocalDateTime getFechaActualizacion() { return fechaActualizacion; }
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) { this.fechaActualizacion = fechaActualizacion; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public List<Inversion> getInversiones() { return inversiones; }
+    public void setInversiones(List<Inversion> inversiones) { this.inversiones = inversiones; }
+    public List<Puntuacion> getPuntuaciones() { return puntuaciones; }
+    public void setPuntuaciones(List<Puntuacion> puntuaciones) { this.puntuaciones = puntuaciones; }
 }

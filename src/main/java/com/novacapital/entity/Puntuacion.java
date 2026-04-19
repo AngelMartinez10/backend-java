@@ -1,20 +1,11 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDateTime;
 
-/**
- * Entidad Puntuacion — valoración de un proyecto por un cliente.
- * Un cliente solo puede valorar un proyecto una vez (UNIQUE en BD).
- */
 @Entity
 @Table(name = "Puntuacion",
         uniqueConstraints = @UniqueConstraint(columnNames = {"id_cliente", "id_proyecto"}))
-@Data
-@NoArgsConstructor
 public class Puntuacion {
 
     @Id
@@ -31,7 +22,7 @@ public class Puntuacion {
     private Proyecto proyecto;
 
     @Column(nullable = false)
-    private Integer valor; // 1-5
+    private Integer valor;
 
     @Column(columnDefinition = "TEXT")
     private String comentario;
@@ -43,4 +34,19 @@ public class Puntuacion {
     protected void onCreate() {
         fecha = LocalDateTime.now();
     }
+
+    public Puntuacion() {}
+
+    public Integer getIdPuntuacion() { return idPuntuacion; }
+    public void setIdPuntuacion(Integer idPuntuacion) { this.idPuntuacion = idPuntuacion; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public Proyecto getProyecto() { return proyecto; }
+    public void setProyecto(Proyecto proyecto) { this.proyecto = proyecto; }
+    public Integer getValor() { return valor; }
+    public void setValor(Integer valor) { this.valor = valor; }
+    public String getComentario() { return comentario; }
+    public void setComentario(String comentario) { this.comentario = comentario; }
+    public LocalDateTime getFecha() { return fecha; }
+    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
 }

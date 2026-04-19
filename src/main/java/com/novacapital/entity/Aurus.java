@@ -1,19 +1,10 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.math.BigDecimal;
 
-/**
- * Entidad Aurus — saldo de moneda virtual del cliente.
- * Relación 1:1 con Cliente.
- */
 @Entity
 @Table(name = "Aurus")
-@Data
-@NoArgsConstructor
 public class Aurus {
 
     @Id
@@ -28,8 +19,17 @@ public class Aurus {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal saldo = new BigDecimal("1000.00");
 
+    public Aurus() {}
+
     public Aurus(Cliente cliente) {
         this.cliente = cliente;
         this.saldo = new BigDecimal("1000.00");
     }
+
+    public Integer getIdAurus() { return idAurus; }
+    public void setIdAurus(Integer idAurus) { this.idAurus = idAurus; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public BigDecimal getSaldo() { return saldo; }
+    public void setSaldo(BigDecimal saldo) { this.saldo = saldo; }
 }

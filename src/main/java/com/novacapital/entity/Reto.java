@@ -1,19 +1,11 @@
 package com.novacapital.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Entidad Reto — logros disponibles en la aplicación.
- */
 @Entity
 @Table(name = "Reto")
-@Data
-@NoArgsConstructor
 public class Reto {
 
     @Id
@@ -35,4 +27,19 @@ public class Reto {
 
     @OneToMany(mappedBy = "reto", fetch = FetchType.LAZY)
     private List<ClienteReto> clienteRetos;
+
+    public Reto() {}
+
+    public Integer getIdReto() { return idReto; }
+    public void setIdReto(Integer idReto) { this.idReto = idReto; }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public BigDecimal getRecompensa() { return recompensa; }
+    public void setRecompensa(BigDecimal recompensa) { this.recompensa = recompensa; }
+    public Boolean getActivo() { return activo; }
+    public void setActivo(Boolean activo) { this.activo = activo; }
+    public List<ClienteReto> getClienteRetos() { return clienteRetos; }
+    public void setClienteRetos(List<ClienteReto> clienteRetos) { this.clienteRetos = clienteRetos; }
 }
